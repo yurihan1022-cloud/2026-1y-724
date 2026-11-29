@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ⅶ-2-4 일식과 월식</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F9FF;--ink:#27324A;--muted:#66728C;--line:#DCE4F2;
+  --gas:#4B5BD6;--gas-soft:#E7EAFF;
+  --sky:#5AB4E8;--sky-soft:#E2F2FC;
+  --mint:#3FBFA6;--mint-soft:#DDF5EF;
+  --sun:#FFD84D;--sun-soft:#FFF6D2;
+  --answer:#16A34A;--card:#FFFFFF;--r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:19px;line-height:1.75;word-break:keep-all}
+img{max-width:100%;display:block}
+h1,h2,h3,.jua{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:10px 18px;overflow-x:auto}
+nav .brand{font-family:'Jua';font-size:20px;color:var(--gas);white-space:nowrap;margin-right:10px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:16px;padding:6px 14px;border-radius:999px;font-weight:500}
+nav a:hover,nav a.on{background:var(--gas-soft);color:#2E3A9E}
+nav a.home-link,nav a.home-link:hover{background:var(--ink);color:#fff;font-weight:700;margin-right:6px}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 30% 70%,#fff 60%,transparent),radial-gradient(2px 2px at 55% 30%,#FFE58A 60%,transparent),radial-gradient(1.5px 1.5px at 75% 80%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 88% 15%,#fff 60%,transparent),radial-gradient(1px 1px at 45% 85%,#fff 60%,transparent),linear-gradient(160deg,#141A40 0%,#232B6B 55%,#34409A 100%);padding:64px 20px 70px}
+.hero .in{max-width:1180px;margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero .unit{display:inline-block;background:#fff;color:#2E3A9E;font-family:'Jua';font-size:20px;padding:4px 16px;border-radius:999px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.15;margin:14px 0 10px;color:#fff}
+.hero p{margin:0;font-size:20px;color:#DDE2FF}
+.hero .pages{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .in>*{min-width:0}
+.hero .pages span{background:rgba(255,255,255,.75);border-radius:12px;padding:6px 14px;font-size:17px}
+
+main{max-width:1180px;margin:0 auto;padding:10px 20px 80px}
+section{padding:46px 0 10px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-head .num{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:'Jua';font-size:28px;color:#fff;background:var(--gas);flex:none}
+.sec-head h2{font-size:34px;margin:0;line-height:1.2}
+.sec-head small{display:block;font-family:'Noto Sans KR';font-size:15px;color:var(--muted);font-weight:500}
+
+.card{background:var(--card);border-radius:var(--r);padding:26px 28px;margin:18px 0;border:2px solid var(--line)}
+.card h3{font-size:25px;margin:0 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-family:'Jua';font-size:16px;padding:3px 12px;border-radius:999px;background:var(--sky-soft);color:#1F6FA0}
+.tag.gas{background:var(--gas-soft);color:#2E3A9E}
+.tag.mint{background:var(--mint-soft);color:#1E8571}
+.tag.sun{background:var(--sun-soft);color:#9A7400}
+.card.concept{border-color:#C3C9F5}
+.card.concept h3::before{content:"";width:10px;height:26px;border-radius:4px;background:var(--gas)}
+.card.think{background:#FBFDFF;border-color:#BFE0F5}
+.card.lab{border-color:#A9E3D6}
+.card.check{background:#FFFCEF;border-color:#F3DF8C}
+.card.next{background:var(--gas-soft);border-color:#C3C9F5}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.grid2.wide-left{grid-template-columns:1.3fr .7fr}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fig{background:#fff;border-radius:14px;padding:8px;margin:0}
+.fig figcaption{font-size:15px;color:var(--muted);text-align:center;margin-top:4px}
+.fig.dark{background:#0B0F2A}.fig.dark figcaption{color:#DDE2FF}
+.photo{border-radius:14px;overflow:hidden}
+.bubble{background:var(--sky-soft);border-radius:18px;padding:14px 20px;font-size:19px}
+.big-q{font-family:'Jua';font-size:28px;line-height:1.45;color:#1F4E79;margin:4px 0 14px}
+.def{font-size:22px;font-weight:700;background:var(--gas-soft);border-radius:14px;padding:14px 20px;margin:12px 0}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:6px 0 6px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:32px;height:32px;border-radius:50%;background:var(--mint);color:#fff;font-family:'Jua';font-size:19px;display:grid;place-items:center;line-height:1}
+.qlist{margin:0;padding:0;list-style:none}
+.qlist>li{padding:14px 0;border-top:1px dashed var(--line)}
+.qlist>li:first-child{border-top:none}
+.qn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:'Jua';font-size:17px;margin-right:8px;line-height:1}
+.note{font-size:16px;color:var(--muted)}
+.side{background:#F3F6FC;border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.6}
+.side b{color:#2E3A9E}
+.warn{background:#FEF2F2;border:2px solid #FCA5A5;border-radius:14px;padding:12px 16px;font-weight:700;color:#B91C1C}
+
+/* 빈칸 · 정답 */
+.bl{display:inline-block;min-width:4.2em;padding:0 .35em;margin:0 .15em;border-radius:8px;text-align:center;cursor:pointer;color:transparent;background:var(--sun-soft);border-bottom:3px solid #E9C43A;line-height:1.45;transition:color .25s,background .25s}
+.bl.on{color:var(--answer);font-weight:900;background:#E9F8EE;border-bottom-color:var(--answer)}
+.ans{position:relative;margin-top:10px;border-radius:12px;padding:12px 16px;cursor:pointer;min-height:54px;background:#F4F6FA;border:2px dashed #C9D3E4}
+.ans>*{visibility:hidden}
+.ans::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-family:'Jua';font-size:26px;color:#9AA7BF}
+.ans.on{background:#EDFAF1;border:2px solid #BFE8CC;color:var(--answer);font-weight:700}
+.ans.on>*{visibility:visible}
+.ans.on::before{content:none}
+.ans p{margin:0}
+.rv-bar{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{font-family:'Jua';font-size:20px;border:none;border-radius:14px;padding:10px 22px;cursor:pointer;background:var(--answer);color:#fff;box-shadow:0 3px 0 #0E7A35;transition:transform .08s;text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0E7A35}
+.btn .cnt{font-family:'Noto Sans KR';font-size:15px;opacity:.85;margin-left:6px}
+.btn.ghost{background:#fff;color:var(--muted);box-shadow:0 0 0 2px var(--line) inset}
+.btn.gas{background:var(--gas);box-shadow:0 3px 0 #2E3A9E}
+.btn.sky{background:var(--sky);box-shadow:0 3px 0 #2E86BA}
+.btn.link{background:#27324A;box-shadow:0 3px 0 #111827}
+.btn.sun{background:#F2B705;color:#2B2200;box-shadow:0 3px 0 #B98A00}
+.btn.yt{background:#E02424;box-shadow:0 3px 0 #9B1C1C}
+.btn.off{background:#fff;color:var(--muted);box-shadow:0 0 0 2px var(--line) inset}
+.linkbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2563EB;outline-offset:3px}
+
+table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:18px;overflow:hidden;border-radius:14px;border:2px solid var(--line)}
+.tb th,.tb td{padding:10px 12px;text-align:center;border-top:1px solid var(--line)}
+.tb thead th{background:#EEF3FB;border-top:none;font-family:'Jua';font-weight:400;font-size:20px}
+.tb th.down{background:var(--sky-soft);color:#1F6FA0}
+.tb th.up{background:var(--gas-soft);color:#2E3A9E}
+.tb td.l{text-align:left}
+.scroll-x{overflow-x:auto}
+
+.sim{background:#fff;border-radius:var(--r);border:2px solid #BFE0F5;padding:20px;margin:18px 0}
+.sim canvas{width:100%;display:block;border-radius:14px}
+.sim-ctrl{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:14px}
+.sim-ctrl input[type=range]{width:100%;accent-color:var(--gas);height:28px}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.meter{border-radius:14px;padding:10px 14px;background:#F4F7FC;text-align:center}
+.meter .k{font-size:15px;color:var(--muted)}
+.meter .v{font-family:'Jua';font-size:30px;line-height:1.25}
+.meter.p .v{color:#2E3A9E}.meter.c .v{color:#1F6FA0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+
+.ox{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ox:first-of-type{border-top:none}
+.ox .s{flex:1}
+.ox .bl{min-width:2.4em;font-family:'Jua';font-size:26px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px))}
+
+@media (max-width:860px){
+  body{font-size:17px}
+  .hero .in,.grid2,.grid2.wide-left{grid-template-columns:1fr}
+  .grid3,.grid4{grid-template-columns:1fr 1fr}
+  .meters{grid-template-columns:1fr}
+  .sim-ctrl{grid-template-columns:1fr}
+  .sec-head h2{font-size:28px}
+  .card{padding:20px 18px}
+}
+
+
+.phq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.phq figure{margin:0;background:#0B0F2A;border-radius:14px;padding:10px;text-align:center}
+.phq img{max-height:180px;margin:0 auto 6px;border-radius:10px}
+.phq .lab{font-family:'Jua';color:#DDE2FF;font-size:20px}
+.ecl2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ecl2 figure{margin:0;background:#0B0F2A;border-radius:14px;overflow:hidden}
+.ecl2 img{width:100%;height:170px;object-fit:cover}
+.ecl2 figcaption{color:#DDE2FF;font-family:'Jua';font-size:20px;text-align:center;padding:6px 8px 2px}
+.ecl2 figcaption small{display:block;font-family:'Noto Sans KR';font-size:15px;color:#AEB7E6;padding-bottom:6px}
+.eclsim{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;align-items:stretch}
+.eclsim canvas{height:360px;background:#0B0F2A}
+.eclsim .view{background:#0B0F2A;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;color:#DDE2FF;text-align:center}
+.eclsim .view svg{width:100%;max-width:260px}
+.eclsim .view .nm{font-family:'Jua';font-size:30px;color:#FFD84D;line-height:1.2}
+.eclsim .view .sub{font-size:15px;color:#AEB7E6}
+.arr{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:'Jua';font-size:22px}
+.arr span.b{padding:4px 14px;border-radius:999px;background:#fff;border:2px solid var(--line)}
+@media (max-width:860px){.eclsim{grid-template-columns:1fr}.eclsim canvas{height:300px}.phq,.ecl2{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="home-link" href="https://2026-1y-sub.vercel.app/">← 목록으로</a>
+  <span class="brand">Ⅶ-2 일식과 월식</span>
+  <a href="#intro">들어가기</a>
+  <a href="#try">해 보기</a>
+  <a href="#solar">일식</a>
+  <a href="#lunar">월식</a>
+  <a href="#sim">시뮬레이션</a>
+  <a href="#wrap">확인·정리</a>
+</div></nav>
+
+<header class="hero">
+  <div class="in">
+    <div>
+      <span class="unit">Ⅶ. 태양계 · 2. 지구와 달의 운동</span>
+      <h1>일식과<br>월식</h1>
+      <p>태양이 달처럼 이지러지고, 보름달이 붉게 물드는 까닭은 무엇일까?</p>
+      <div class="pages"><span>교과서 252~253쪽</span><span>④ 일식과 월식</span><span>개기 · 부분</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:460px;justify-self:center">
+      <img src="images/total_solar.webp" alt="개기일식" style="width:100%;border-radius:18px">
+      <img src="images/total_lunar.webp" alt="개기월식" style="width:100%;border-radius:18px">
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 들어가기 ============ -->
+<section id="intro">
+  <div class="sec-head"><div class="num">1</div><h2>들어가기<small>교과서 252쪽</small></h2></div>
+
+  <div class="card check reveal" data-reveal>
+    <h3><span class="tag sun">이전 단원 확인하기</span>그림에 알맞은 달의 위상을 골라 보자.</h3>
+    <p class="note" style="margin-top:-6px">보기: ㉠ 망 ㉡ 상현 ㉢ 삭 ㉣ 하현</p>
+    <div class="phq">
+      <figure><img src="images/phase_new.webp" alt="보이지 않는 달"><span class="lab">(1)</span> <span class="bl" style="min-width:4em">㉢ 삭</span></figure>
+      <figure><img src="images/phase_full.webp" alt="보름달"><span class="lab">(2)</span> <span class="bl" style="min-width:4em">㉠ 망</span></figure>
+    </div>
+    <p class="note" style="margin:10px 0 0">오늘 배울 일식은 <b>삭</b>, 월식은 <b>망</b>일 때 일어난다. 이 두 위상을 꼭 기억해 두자.</p>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+
+  <div class="card reveal">
+    <h3><span class="tag mint">이 단원을 배우면</span></h3>
+    <div class="side" style="font-size:19px">· 일식이 일어나는 원리를 설명할 수 있다.<br>· 월식이 일어나는 원리를 설명할 수 있다.</div>
+  </div>
+
+  <div class="card think reveal" data-reveal>
+    <h3><span class="tag">생각 깨우기</span>태양의 모양이 달처럼 달라지고 있네!</h3>
+    <div class="grid2">
+      <img src="images/think_eclipse.webp" alt="태양 관측 안경을 쓰고 이지러진 태양을 보는 학생들">
+      <div>
+        <div class="bubble">“태양을 보려면 태양 관측 안경을 써야 해.”</div>
+        <p class="big-q" style="margin-top:14px">태양의 모양이 달라진 까닭은 무엇일까?</p>
+      </div>
+    </div>
+    <div class="ans"><p>달이 태양과 지구 사이에 위치하여 태양의 일부를 가렸기 때문이다.</p></div>
+    <div class="warn" style="margin-top:12px;font-weight:500">⚠ 일식 때에도 태양을 맨눈이나 선글라스로 직접 보면 안 된다. 반드시 태양 관측 안경을 쓴다.</div>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+</section>
+
+<!-- ============ 해 보기 ============ -->
+<section id="try">
+  <div class="sec-head"><div class="num">2</div><h2>태양과 달이 가려지는 원리 알아보기<small>교과서 252쪽 · 해 보기</small></h2></div>
+
+  <div class="card lab reveal">
+    <h3><span class="tag mint">먼저 해 보기</span>공으로 전등 빛을 가려 보자</h3>
+    <div class="grid2">
+      <img src="images/ball_lamp.webp" alt="전등 앞에서 공을 들고 있는 학생" style="border-radius:14px">
+      <p>전등 앞에서 공을 들어 전등 빛을 가리면, 공의 그림자가 내 얼굴에 생기고 전등이 보이지 않게 된다. 전등을 <b>태양</b>, 공을 <b>달</b>, 내 얼굴을 <b>지구</b>라고 생각하면 어떤 현상과 같을까?</p>
+    </div>
+  </div>
+
+  <div class="card lab reveal">
+    <h3><span class="tag mint">해 보기</span>준비와 과정</h3>
+    <p><b>준비물</b> | 태양–지구–달 받침판(부록 275쪽), 크기가 다른 스타이로폼 공 2개, 압정, 손전등, 면장갑</p>
+    <div class="side"><b>안전</b> · 압정을 사용할 때에는 면장갑을 끼고 다치지 않게 주의한다. · 손전등 빛을 사람의 눈에 직접 비추지 않는다.</div>
+    <div class="grid2" style="margin-top:12px;align-items:start">
+      <ol class="steps">
+        <li>공 받침대를 접고, 압정으로 작은 스타이로폼 공을 공 받침대에 고정한다.</li>
+        <li>압정으로 공 받침대와 큰 스타이로폼 공을 순서대로 받침판에 고정한다.</li>
+        <li>받침판 위에 손전등 받침대와 손전등을 올려놓고, 손전등을 켠다.</li>
+        <li>공 받침대를 돌리면서 두 스타이로폼 공에 생기는 그림자를 관찰해 보자.</li>
+      </ol>
+      <img src="images/model_setup.webp" alt="태양-지구-달 받침판 모형" style="border-radius:14px">
+    </div>
+    <div class="linkbtns"><a class="btn link" href="https://qr.mirae-n.com/v/4qib7li0ft" target="_blank" rel="noopener">▶ 실험 영상: 태양과 달이 가려지는 원리 알아보기</a></div>
+  </div>
+
+  <div class="card lab reveal" data-reveal>
+    <h3><span class="tag mint">정리</span></h3>
+    <ul class="qlist">
+      <li><span class="qn">1</span>손전등과 두 스타이로폼 공은 태양, 지구, 달 중 각각 어떤 천체를 나타내는가?
+        <div class="scroll-x" style="margin-top:8px"><table class="tb">
+          <thead><tr><th>손전등</th><th>큰 스타이로폼 공</th><th>작은 스타이로폼 공</th></tr></thead>
+          <tbody><tr><td><span class="bl">태양</span></td><td><span class="bl">지구</span></td><td><span class="bl">달</span></td></tr></tbody>
+        </table></div></li>
+      <li><span class="qn">2</span>지구와 달에 그림자가 생길 때 태양, 지구, 달의 상대적인 위치를 각각 나타내 보자.
+        <div class="grid2" style="margin-top:8px;align-items:start">
+          <div class="side" style="text-align:center"><b>지구에 그림자가 생길 때</b><div class="arr" style="margin-top:6px"><span class="bl" style="min-width:8em">태양 – 달 – 지구</span></div>
+            <img src="images/model_solar.webp" alt="손전등-작은 공-큰 공 순서로 놓인 모형" style="border-radius:10px;margin-top:8px"></div>
+          <div class="side" style="text-align:center"><b>달에 그림자가 생길 때</b><div class="arr" style="margin-top:6px"><span class="bl" style="min-width:8em">태양 – 지구 – 달</span></div>
+            <p class="note" style="margin:8px 0 0">작은 공(달)이 큰 공(지구)의 그림자 속으로 들어간다.</p></div>
+        </div></li>
+    </ul>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+</section>
+
+<!-- ============ 일식 ============ -->
+<section id="solar">
+  <div class="sec-head"><div class="num">3</div><h2>일식<small>교과서 253쪽</small></h2></div>
+
+  <div class="card concept reveal" data-reveal>
+    <h3>일식</h3>
+    <div class="def">태양의 전체 또는 일부가 <span class="bl">달</span>에 가려지는 현상을 <span class="bl">일식</span>이라고 한다.</div>
+    <p>태양이 달에 완전히 가려지는 현상을 <span class="bl">개기일식</span>이라 하고, 태양의 일부가 가려지는 현상을 <span class="bl">부분일식</span>이라고 한다.</p>
+    <p>일식은 태양, <span class="bl">달</span>, <span class="bl">지구</span> 순으로 일직선상에 놓일 때 일어난다. 이때 달의 위상은 <span class="bl">삭</span>이다.</p>
+    <div class="ecl2">
+      <figure><img src="images/total_solar.webp" alt="개기일식"><figcaption>개기일식<small>달이 태양 전체를 가리는 지역에서 볼 수 있다.</small></figcaption></figure>
+      <figure><img src="images/partial_solar.webp" alt="부분일식"><figcaption>부분일식<small>달이 태양의 일부를 가리는 지역에서 볼 수 있다.</small></figcaption></figure>
+    </div>
+    <div class="side" style="margin-top:12px"><b>보충 · 금환식</b> 달이 지구에서 조금 멀리 있어 달의 겉보기 크기가 태양보다 작으면, 태양이 다 가려지지 않고 <b>고리 모양</b>으로 보인다. 이를 금환식이라고 한다.</div>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+</section>
+
+<!-- ============ 월식 ============ -->
+<section id="lunar">
+  <div class="sec-head"><div class="num">4</div><h2>월식<small>교과서 253쪽</small></h2></div>
+
+  <div class="card concept reveal" data-reveal>
+    <h3>월식</h3>
+    <div class="def">달이 <span class="bl">지구</span>의 그림자 속으로 들어가 달의 전체 또는 일부가 가려지는 현상을 <span class="bl">월식</span>이라고 한다.</div>
+    <p>지구의 그림자에 달 전체가 가려져 <span class="bl">붉게</span> 보이는 현상을 <span class="bl">개기월식</span>이라 하고, 달의 일부가 가려지는 현상을 <span class="bl">부분월식</span>이라고 한다.</p>
+    <p>월식은 태양, <span class="bl">지구</span>, <span class="bl">달</span> 순으로 일직선상에 놓일 때 일어난다. 이때 달의 위상은 <span class="bl">망</span>이다.</p>
+    <div class="ecl2">
+      <figure><img src="images/total_lunar.webp" alt="개기월식"><figcaption>개기월식<small>달의 전체가 지구의 그림자 속으로 들어갈 때 볼 수 있다.</small></figcaption></figure>
+      <figure><img src="images/partial_lunar.webp" alt="부분월식"><figcaption>부분월식<small>달의 일부가 지구의 그림자 속으로 들어갈 때 볼 수 있다.</small></figcaption></figure>
+    </div>
+    <div class="side" style="margin-top:12px"><b>개기월식 때 달이 붉게 보이는 까닭</b> 달 전체가 지구 그림자에 들어가더라도 지구 대기에서 굴절된 빛의 일부가 달에서 반사되기 때문에 개기월식 때는 붉은 달을 볼 수 있다.</div>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+
+  <div class="card concept reveal">
+    <h3>그림 Ⅶ-10 일식과 월식 <span class="note" style="font-family:'Noto Sans KR'">(천체의 크기와 거리 비율은 실제와 다르다.)</span></h3>
+    <img src="images/eclipse_fig.webp" alt="태양, 지구, 달의 위치에 따른 일식과 월식" style="border-radius:14px">
+    <div class="linkbtns"><a class="btn sun" href="https://qr.mirae-n.com/v/b3k9ymgank" target="_blank" rel="noopener">가상 실험: 일식과 월식</a></div>
+  </div>
+</section>
+
+<!-- ============ 시뮬레이션 ============ -->
+<section id="sim">
+  <div class="sec-head"><div class="num">5</div><h2>일식과 월식 시뮬레이션<small>달을 공전시켜 일직선을 만들어 보자</small></h2></div>
+
+  <div class="sim reveal">
+    <div class="eclsim">
+      <canvas id="ecl" aria-label="태양, 지구, 달의 위치와 그림자 시뮬레이션"></canvas>
+      <div class="view">
+        <span class="sub" id="vTitle">지구에서 본 하늘</span>
+        <svg id="ev" viewBox="-130 -130 260 260" role="img" aria-label="지구에서 본 태양 또는 달"></svg>
+        <span class="nm" id="eName">-</span>
+        <span class="sub" id="eSub"></span>
+      </div>
+    </div>
+    <div class="sim-ctrl">
+      <label style="display:block"><span class="note">막대를 움직여 달을 지구 주위로 공전시켜 보자. 일직선 근처에서는 천천히 움직여 개기와 부분을 비교해 보자.</span>
+        <input type="range" id="eAng" min="0" max="360" step="0.25" value="30" aria-label="달의 위치"></label>
+      <div class="seg">
+        <button class="btn gas" id="goSolar">삭 (일식 위치)</button>
+        <button class="btn sky" id="goLunar">망 (월식 위치)</button>
+        <button class="btn ghost" id="ePlay">▶ 재생</button>
+      </div>
+    </div>
+    <p class="note" style="margin:10px 0 0">왼쪽 노란 빛이 태양이다. 회색 원뿔은 지구와 달의 그림자이다. 천체의 크기와 거리는 실제 비율과 다르다.</p>
+  </div>
+
+  <div class="card think reveal">
+    <h3><span class="tag">궁금해요</span>삭과 망은 매달 오는데, 일식과 월식은 왜 매달 일어나지 않을까?</h3>
+    <p style="margin:0">달이 지구 주위를 도는 길(공전 궤도)이 지구가 태양 주위를 도는 길에 대해 약 <b>5°</b> 기울어져 있다. 그래서 삭이나 망이 되어도 대부분은 태양, 지구, 달이 정확히 일직선에 놓이지 않고 달이 조금 위나 아래로 비켜 지나간다. 세 천체가 정확히 일직선에 놓일 때에만 일식과 월식이 일어난다.</p>
+  </div>
+</section>
+
+<!-- ============ 확인·정리 ============ -->
+<section id="wrap">
+  <div class="sec-head"><div class="num">6</div><h2>확인하고 정리하기<small>교과서 253쪽</small></h2></div>
+
+  <div class="card check reveal" data-reveal>
+    <h3><span class="tag sun">스스로 확인하기</span></h3>
+    <ul class="qlist">
+      <li><span class="qn">1</span>태양이 달에 완전히 가려지는 현상을 부분일식이라고 한다. ( ○, ✕ ) → <span class="bl">✕</span> <span class="note">태양이 달에 완전히 가려지는 현상은 개기일식이다.</span></li>
+      <li><span class="qn">2</span>일식 때 달의 위상은 <span class="bl">삭</span>, 월식 때 달의 위상은 <span class="bl">망</span>(이)다.</li>
+      <li><span class="qn">3</span><b style="color:#9A7400">탐구 능력</b> | 개기일식을 관측할 수 있는 지역보다 개기월식을 관측할 수 있는 지역이 훨씬 넓다. 그 까닭을 설명해 보자.
+        <div class="ans"><p>개기일식은 달이 태양 전체를 가리는 지역(달의 그림자가 닿는 좁은 지역)에서만 관측할 수 있지만, 개기월식은 밤에 달이 보이는 모든 지역에서 관측할 수 있기 때문이다.</p></div></li>
+    </ul>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+
+  <div class="card check reveal" data-reveal>
+    <h3><span class="tag sun">추가 확인 문제</span>그림을 보고 답해 보자.</h3>
+    <p class="note" style="margin-top:-6px">보기: 부분일식, 개기일식, 부분월식, 개기월식</p>
+    <ul class="qlist">
+      <li><span class="qn">1</span>그림과 같이 달이 (가), (나) 위치에 있을 때 관측할 수 있는 현상을 각각 써 보자.
+        <img src="images/quiz_lunar.webp" alt="지구 그림자 속 (가), (나) 위치의 달" style="width:100%;max-width:560px;margin:8px 0;border-radius:12px">
+        <p style="margin:0">(가) → <span class="bl" style="min-width:5em">부분월식</span> &nbsp; (나) → <span class="bl" style="min-width:5em">개기월식</span></p>
+        <p class="note" style="margin:4px 0 0">(가)는 달의 일부만 지구 그림자에 들어가고, (나)는 달 전체가 지구 그림자 속에 들어간다.</p></li>
+      <li><span class="qn">2</span>그림은 일식과 월식의 원리를 알아보기 위한 모형실험이다. 옳은 것을 보기에서 모두 골라 보자.
+        <img src="images/quiz_model.webp" alt="손전등-작은 공-큰 공 모형, (가)는 큰 공에 생긴 그림자" style="width:100%;max-width:560px;margin:8px 0;border-radius:12px">
+        <div class="side">ㄱ. 손전등은 태양에 해당한다.<br>ㄴ. (가)는 지구에 달 그림자가 생긴 것이다.<br>ㄷ. 위와 같은 모습으로 천체가 위치할 때에는 월식이 일어난다.</div>
+        <p style="margin:8px 0 0">→ <span class="bl" style="min-width:4em">ㄱ, ㄴ</span></p>
+        <div class="ans"><p>손전등(태양) – 작은 공(달) – 큰 공(지구) 순서이므로 지구에 달 그림자가 생긴다. 이때는 월식이 아니라 일식이 일어난다.</p></div></li>
+    </ul>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+
+  <div class="card check reveal" data-reveal>
+    <h3><span class="tag sun">O / X 확인</span>문장이 옳으면 O, 옳지 않으면 X</h3>
+    <div class="ox"><span class="s">① 일식은 태양, 달, 지구 순으로 일직선상에 놓일 때 일어난다.</span><span class="bl">O</span></div>
+    <div class="ox"><span class="s">② 월식은 지구의 그림자가 태양을 가리는 현상이다.</span><span class="bl">X</span></div>
+    <div class="ox"><span class="s">③ 개기월식 때 달은 완전히 보이지 않고 깜깜해진다.</span><span class="bl">X</span></div>
+    <div class="ox"><span class="s">④ 월식은 보름달이 뜨는 날 일어날 수 있다.</span><span class="bl">O</span></div>
+    <div class="ox"><span class="s">⑤ 삭이 될 때마다 반드시 일식이 일어난다.</span><span class="bl">X</span></div>
+    <p class="note" style="margin:8px 0 0">② 월식은 달이 지구 그림자에 가려지는 현상이다. ③ 붉게 보인다. ⑤ 달의 공전 궤도가 기울어져 있어 정확히 일직선이 될 때만 일어난다.</p>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+
+  <div class="card concept reveal" data-reveal>
+    <h3>배운 내용 정리하기 · 일식과 월식 비교</h3>
+    <div class="scroll-x"><table class="tb">
+      <thead><tr><th></th><th class="up">일식</th><th class="down">월식</th></tr></thead>
+      <tbody>
+        <tr><th>가려지는 천체</th><td><span class="bl">태양</span></td><td><span class="bl">달</span></td></tr>
+        <tr><th>천체의 배열</th><td>태양 – <span class="bl">달</span> – <span class="bl">지구</span></td><td>태양 – <span class="bl">지구</span> – <span class="bl">달</span></td></tr>
+        <tr><th>달의 위상</th><td><span class="bl">삭</span></td><td><span class="bl">망</span></td></tr>
+        <tr><th>종류</th><td>개기일식, 부분일식</td><td>개기월식, 부분월식</td></tr>
+        <tr><th>관측 지역</th><td>달의 그림자가 닿는 <span class="bl">좁은</span> 지역</td><td>밤에 달이 보이는 <span class="bl">모든</span> 지역</td></tr>
+      </tbody>
+    </table></div>
+    <div class="rv-bar"><button class="btn rv-btn">정답 확인</button></div>
+  </div>
+
+  <div class="card next reveal">
+    <h3 style="margin:0">다음 시간에는</h3>
+    <p style="margin:6px 0 0">‘2. 지구와 달의 운동’ 중단원을 정리해 보자. (교과서 254~255쪽)</p>
+  </div>
+</section>
+
+</main>
+<footer>미래엔 중학교 과학 1 · Ⅶ. 태양계 · 2. 지구와 달의 운동 · 4. 일식과 월식 (252~253쪽)</footer>
+
+<script>
+/* ---------- 일식·월식 시뮬레이션 ---------- */
+(function(){
+  const c=document.getElementById('ecl'),ctx=c.getContext('2d'),rng=document.getElementById('eAng');
+  const ev=document.getElementById('ev'),eName=document.getElementById('eName'),eSub=document.getElementById('eSub'),vTitle=document.getElementById('vTitle');
+  let W,H,ang=+rng.value,playing=false;
+  function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw();}
+  // ang: 0 = 달이 태양 쪽(삭), 180 = 태양 반대쪽(망)
+  const WIN=10; // 일직선에서 ±10° 안쪽일 때만 가려짐
+  function diff(a,b){return ((a-b+540)%360)-180;}
+  function draw(){
+    if(!W)return;
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<120;i++){ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect((i*137.5)%W,(i*71.3)%H,1.3,1.3);}
+    const ex=W*0.6,ey=H/2,ER=Math.min(H*.1,36),OR=Math.min(H*.36,W*.3),MR=ER*.4;
+    // 태양
+    const sx=-H*0.55,sy=ey,SR=H*0.7;
+    const g=ctx.createRadialGradient(sx,sy,SR*.6,sx,sy,SR*1.1);g.addColorStop(0,'#FFD84D');g.addColorStop(1,'rgba(255,216,77,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,SR*1.1,0,6.283);ctx.fill();
+    ctx.fillStyle='#FFB938';ctx.beginPath();ctx.arc(sx,sy,SR,0,6.283);ctx.fill();
+    ctx.fillStyle='#FFF7C2';ctx.font='20px Jua';ctx.textAlign='left';ctx.fillText('태양',10,H-14);
+    // 햇빛
+    ctx.strokeStyle='rgba(255,216,77,.25)';ctx.lineWidth=2;for(let k=-3;k<=3;k++){ctx.beginPath();ctx.moveTo(sx+SR,ey+k*H*.13);ctx.lineTo(W,ey+k*H*.13);ctx.stroke();}
+    // 달 위치
+    const a=ang*Math.PI/180,mx=ex-OR*Math.cos(a),my=ey-OR*Math.sin(a);
+    // 지구 그림자 (오른쪽으로 원뿔)
+    const L=ER*9;
+    ctx.fillStyle='rgba(20,24,40,.85)';ctx.beginPath();ctx.moveTo(ex,ey-ER);ctx.lineTo(ex+L,ey);ctx.lineTo(ex,ey+ER);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(60,66,100,.45)';ctx.beginPath();ctx.moveTo(ex,ey-ER);ctx.lineTo(ex+L,ey-ER*1.9);ctx.lineTo(ex+L,ey+ER*1.9);ctx.lineTo(ex,ey+ER);ctx.closePath();ctx.fill();
+    // 달 그림자 (오른쪽으로)
+    const ML=OR*1.08;
+    ctx.fillStyle='rgba(20,24,40,.9)';ctx.beginPath();ctx.moveTo(mx,my-MR);ctx.lineTo(mx+ML,my);ctx.lineTo(mx,my+MR);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(60,66,100,.4)';ctx.beginPath();ctx.moveTo(mx,my-MR);ctx.lineTo(mx+ML,my-MR*2.6);ctx.lineTo(mx+ML,my+MR*2.6);ctx.lineTo(mx,my+MR);ctx.closePath();ctx.fill();
+    // 공전 궤도
+    ctx.strokeStyle='rgba(124,200,255,.5)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(ex,ey,OR,0,6.283);ctx.stroke();ctx.setLineDash([]);
+    // 지구 (왼쪽 낮)
+    ctx.fillStyle='#1E5FA8';ctx.beginPath();ctx.arc(ex,ey,ER,0,6.283);ctx.fill();
+    ctx.fillStyle='#7CC4F0';ctx.beginPath();ctx.arc(ex,ey,ER,Math.PI/2,Math.PI*1.5);ctx.fill();
+    // 달 그림자가 지구에 닿는 곳
+    const dS=diff(ang,0);
+    if(Math.abs(dS)<WIN){const yy=ey-(dS/WIN)*ER*1.3;if(Math.abs(yy-ey)<ER){ctx.fillStyle='rgba(0,0,0,.85)';ctx.beginPath();ctx.ellipse(ex-ER*Math.sqrt(1-((yy-ey)/ER)**2)*.85,yy,4,7,0,0,6.283);ctx.fill();}}
+    ctx.fillStyle='#DDE2FF';ctx.font='16px Jua';ctx.textAlign='center';ctx.fillText('지구',ex,ey+ER+20);
+    // 달 (태양 쪽이 밝음)
+    const dL=diff(ang,180),totL=Math.abs(dL)<=WIN*53/147,parL=Math.abs(dL)<WIN*137/147;
+    ctx.fillStyle='#3A3F55';ctx.beginPath();ctx.arc(mx,my,MR,0,6.283);ctx.fill();
+    ctx.fillStyle=totL?'#B5502E':parL?'#8A5A4A':'#E8E6DA';ctx.beginPath();ctx.arc(mx,my,MR,Math.PI/2,Math.PI*1.5);ctx.fill();
+    if(totL){ctx.fillStyle='rgba(181,80,46,.9)';ctx.beginPath();ctx.arc(mx,my,MR,0,6.283);ctx.fill();}
+    ctx.fillStyle='#DDE2FF';ctx.fillText('달',mx,my-MR-8);
+    // 배열 표시
+    let label='',arr='';
+    if(Math.abs(dS)<WIN)arr='태양 – 달 – 지구';else if(Math.abs(dL)<WIN)arr='태양 – 지구 – 달';
+    const exact=Math.min(Math.abs(dS),Math.abs(dL))<=WIN*0.36;
+    if(arr){ctx.fillStyle='#FFD84D';ctx.font='20px Jua';ctx.textAlign='right';ctx.fillText(arr+(exact?' 일직선!':' 거의 일직선'),W-12,26);}
+    view(dS,dL);
+  }
+  function view(dS,dL){
+    let h='',name,sub;
+    if(Math.abs(dS)<=90){ // 낮: 태양 쪽을 봄
+      vTitle.textContent='지구(낮)에서 본 태양';
+      const off=dS/WIN*120; // 달의 위치
+      const SR=60,MRv=66;
+      const cover=Math.abs(off);
+      h+=`<defs><radialGradient id="cor"><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+      if(cover<=6) h+=`<circle r="120" fill="url(#cor)"/>`;
+      h+=`<circle r="${SR}" fill="#FFB938"/>`;
+      if(cover<SR+MRv) h+=`<circle cx="${off}" r="${MRv}" fill="#111428"/>`;
+      if(cover<=6){name='개기일식';sub='태양이 달에 완전히 가려졌다 (코로나가 보인다)';}
+      else if(cover<SR+MRv){name='부분일식';sub='태양의 일부가 달에 가려졌다';}
+      else{name='일식이 일어나지 않음';sub=Math.abs(dS)<45?'달이 태양 근처에 있다 (삭 무렵)':'태양이 그대로 보인다';}
+    } else { // 밤: 달을 봄
+      vTitle.textContent='지구(밤)에서 본 달';
+      const RU=95,MRv=42,off=dL/WIN*(RU+MRv+10);
+      const cover=Math.abs(off);
+      h+=`<circle r="${RU}" fill="rgba(120,40,30,.25)" stroke="rgba(255,150,120,.35)" stroke-dasharray="4 6"/>`;
+      h+=`<text y="${-RU-8}" text-anchor="middle" font-family="Jua" font-size="15" fill="#AEB7E6">지구의 그림자</text>`;
+      if(cover+MRv<=RU){h+=`<circle cx="${off}" r="${MRv}" fill="#B5502E"/>`;name='개기월식';sub='달 전체가 지구 그림자 속 → 붉게 보인다';}
+      else if(cover<RU+MRv){h+=`<clipPath id="cp"><circle r="${RU}"/></clipPath><circle cx="${off}" r="${MRv}" fill="#E8E6DA"/><circle cx="${off}" r="${MRv}" fill="#5A2A22" clip-path="url(#cp)"/>`;name='부분월식';sub='달의 일부가 지구 그림자에 가려졌다';}
+      else{h+=`<circle cx="${Math.max(-125+MRv,Math.min(125-MRv,off))}" r="${MRv}" fill="#E8E6DA"/>`;name=Math.abs(dL)<45?'월식이 일어나지 않음':'달이 보인다';sub=Math.abs(dL)<45?'보름달 무렵이지만 그림자 밖에 있다':'밤하늘의 달';}
+    }
+    ev.innerHTML=h;eName.textContent=name;eSub.textContent=sub;
+  }
+  addEventListener('resize',size);size();
+  rng.addEventListener('input',()=>{ang=+rng.value;draw();});
+  document.getElementById('goSolar').onclick=()=>{ang=0;rng.value=0;draw();};
+  document.getElementById('goLunar').onclick=()=>{ang=180;rng.value=180;draw();};
+  const pb=document.getElementById('ePlay');let last=0;
+  function loop(now){if(!playing)return;const dt=last?(now-last)/1000:0;last=now;
+    const near=Math.min(Math.abs(diff(ang,0)),Math.abs(diff(ang,180)))<WIN+2;ang=(ang+dt*(near?3:30))%360;rng.value=ang;draw();requestAnimationFrame(loop);}
+  pb.onclick=()=>{playing=!playing;pb.textContent=playing?'❚❚ 멈춤':'▶ 재생';last=0;if(playing)requestAnimationFrame(loop);};
+})();
+
+
+/* 정답 확인: 버튼 한 번에 빈칸 하나씩 */
+document.querySelectorAll('[data-reveal]').forEach(box=>{
+  const items=[...box.querySelectorAll('.bl, .ans, .mk')];
+  const btn=box.querySelector('.rv-btn');
+  if(!btn||!items.length) return;
+  const shown=()=>items.filter(x=>x.classList.contains('on')).length;
+  const upd=()=>{
+    const n=shown();
+    if(n<items.length){btn.innerHTML='정답 확인<span class="cnt">'+n+' / '+items.length+'</span>';btn.classList.remove('ghost');}
+    else{btn.textContent='다시 가리기';btn.classList.add('ghost');}
+  };
+  btn.addEventListener('click',()=>{
+    const next=items.find(x=>!x.classList.contains('on'));
+    if(next) next.classList.add('on'); else items.forEach(x=>x.classList.remove('on'));
+    upd();
+  });
+  items.forEach(el=>el.addEventListener('click',()=>{el.classList.add('on');upd();}));
+  upd();
+});
+/* 스크롤 페이드 & 메뉴 강조 */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav a:not(.home-link)')];
+const secIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>secIo.observe(s));
+
+</script>
+</body>
+</html>
